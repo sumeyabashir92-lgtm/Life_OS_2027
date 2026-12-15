@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee6">
+  <meta name="description" content="Your personal Life OS: routines, faith, health, career, money and growth.">
+  <title>Life OS 2027</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Life OS home"><span class="brand-mark">L</span><span><b>life os</b><small>2027 · your life, intentionally</small></span></a>
+    <div class="top-actions"><span id="syncStatus" class="sync-status">Saved on this device</span><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+  </header>
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow" id="todayLabel">YOUR DAILY SPACE</p><h1>A softer, more intentional day.</h1><p class="muted">Small steps, kept consistently, become a beautiful life.</p></div>
+      <div class="quote-card"><span>✦ TODAY'S REMINDER</span><p id="dailyQuote">You do not have to do everything today. Just do the next right thing.</p><button class="text-btn" id="newQuote">Another reminder ↗</button></div>
+    </section>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-page="overview">Overview</button><button class="tab" data-page="deen">Deen</button><button class="tab" data-page="habits">Habits</button><button class="tab" data-page="health">Health</button><button class="tab" data-page="career">Career & SQE</button><button class="tab" data-page="money">Money</button><button class="tab" data-page="growth">Growth</button><button class="tab" data-page="insights">Insights</button>
+    </nav>
+    <section id="page-overview" class="page active">
+      <div class="section-head"><div><p class="eyebrow">TUESDAY, DECEMBER 15</p><h2>Your day at a glance</h2></div><button class="outline-btn" id="resetDay">New day ↻</button></div>
+      <div class="stats-grid">
+        <article class="stat"><span>Daily habits</span><strong id="habitStat">0/0</strong><small>completed today</small></article>
+        <article class="stat"><span>Water</span><strong id="waterStat">0 <i>ml</i></strong><small>daily goal: 2,000 ml</small></article>
+        <article class="stat"><span>Quran</span><strong id="quranStat">0 <i>min</i></strong><small>minutes today</small></article>
+        <article class="stat"><span>SQE study</span><strong id="sqeStat">0 <i>min</i></strong><small>focused learning</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-title"><div><p class="eyebrow">FOCUS</p><h3>Today's priorities</h3></div><span>✧</span></div><div class="add-row"><input id="taskInput" placeholder="Add a priority for today…"><button id="addTask" class="primary">Add</button></div><div id="taskList" class="check-list"></div></article>
+        <article class="panel"><div class="panel-title"><div><p class="eyebrow">A LITTLE AT A TIME</p><h3>Daily rhythm</h3></div><span>☼</span></div><div class="rhythm"><div><b>Morning</b><span>Faith · intention · priorities</span></div><div><b>During the day</b><span>Water · nourishment · focused work</span></div><div><b>Evening</b><span>Reflect · reset · prepare</span></div></div></article>
+      </div>
+      <article class="panel"><div class="panel-title"><div><p class="eyebrow">YOUR MOMENTUM</p><h3>This week's habit consistency</h3></div><span class="muted">Last 7 days</span></div><div id="overviewChart" class="bar-chart"></div></article>
+    </section>
+    <section id="page-deen" class="page">
+      <div class="section-head"><div><p class="eyebrow">ANCHOR YOUR DAY</p><h2>Deen</h2><p class="muted">A gentle space to strengthen your connection with Allah.</p></div></div>
+      <div class="two-col">
+        <article class="panel"><h3>Daily salah</h3><div id="prayerList" class="check-list"></div><p class="hint">Tick each prayer when you've completed it.</p></article>
+        <article class="panel"><h3>Quran & remembrance</h3><label class="field-label">Quran minutes today<input type="number" min="0" id="quranMinutes" placeholder="e.g. 20"></label><label class="field-label">Pages read<input type="number" min="0" id="quranPages" placeholder="e.g. 4"></label><div class="check-list" id="deenHabits"></div></article>
+      </div>
+      <article class="panel"><h3>Dua journal</h3><textarea id="duaJournal" rows="4" placeholder="Write a dua, something you're grateful for, or something you're asking Allah for…"></textarea></article>
+    </section>
+    <section id="page-habits" class="page">
+      <div class="section-head"><div><p class="eyebrow">CONSISTENCY OVER PERFECTION</p><h2>Your habits</h2><p class="muted">Choose habits that support the person you're becoming.</p></div></div>
+      <article class="panel"><div class="add-row"><input id="habitInput" placeholder="Add a daily habit…"><button id="addHabit" class="primary">Add habit</button></div><div id="habitList" class="check-list"></div></article>
+    </section>
+    <section id="page-health" class="page">
+      <div class="section-head"><div><p class="eyebrow">CARE FOR YOUR AMANAH</p><h2>Health & energy</h2><p class="muted">Nourishment, movement, rest and steady progress.</p></div></div>
+      <div class="two-col">
+        <article class="panel"><h3>Water tracker</h3><div class="water-number" id="waterBig">0 <small>/ 2,000 ml</small></div><div class="water-track"><div id="waterFill"></div></div><div class="button-row"><button class="outline-btn" data-water="-250">−250 ml</button><button class="primary" data-water="250">+250 ml</button><button class="outline-btn" data-water="500">+500 ml</button></div></article>
+        <article class="panel"><h3>Weight check-in</h3><label class="field-label">Current weight (kg)<input type="number" step="0.1" id="weightInput" placeholder="e.g. 55.5"></label><label class="field-label">Goal weight (kg)<input type="number" step="0.1" id="weightGoal" value="65"></label><button class="primary" id="saveWeight">Save check-in</button><p class="hint" id="weightHistory">No weigh-ins yet.</p></article>
+      </div>
+      <article class="panel"><h3>Meals & movement notes</h3><textarea id="healthNotes" rows="4" placeholder="Meals, appetite, workout, walk, energy or anything worth tracking…"></textarea></article>
+    </section>
+    <section id="page-career" class="page">
+      <div class="section-head"><div><p class="eyebrow">BUILD THE NEXT CHAPTER</p><h2>Career & SQE</h2><p class="muted">Keep the long-term goal visible, one focused session at a time.</p></div></div>
+      <div class="two-col">
+        <article class="panel"><h3>SQE study session</h3><label class="field-label">Minutes studied today<input type="number" min="0" id="sqeMinutes" placeholder="e.g. 45"></label><label class="field-label">Topic<input id="sqeTopic" placeholder="e.g. Contract law"></label><button class="primary" id="saveSqe">Save study session</button><div id="sqeHistory" class="history"></div></article>
+        <article class="panel"><h3>Job application tracker</h3><div class="add-row"><input id="jobInput" placeholder="Firm / role"><button class="primary" id="addJob">Add</button></div><div id="jobList" class="check-list"></div></article>
+      </div>
+    </section>
+    <section id="page-money" class="page">
+      <div class="section-head"><div><p class="eyebrow">GIVE YOUR MONEY A PURPOSE</p><h2>Money & savings</h2><p class="muted">Track your progress without judgement. Adjust the plan as life changes.</p></div></div>
+      <article class="panel"><h3>Savings pots</h3><div id="potsList"></div><div class="add-row"><input id="potName" placeholder="New pot name"><input id="potTarget" type="number" placeholder="Target £"><button class="primary" id="addPot">Create</button></div></article>
+      <article class="panel"><h3>Log a contribution</h3><div class="add-row"><select id="potSelect"></select><input id="potAmount" type="number" min="0" step="0.01" placeholder="Amount £"><button class="primary" id="addContribution">Add</button></div></article>
+    </section>
+    <section id="page-growth" class="page">
+      <div class="section-head"><div><p class="eyebrow">BECOMING, GENTLY</p><h2>Personal growth</h2></div></div>
+      <article class="panel"><h3>Gratitude journal</h3><textarea id="gratitude" rows="4" placeholder="Three things you're grateful for today…"></textarea></article>
+      <article class="panel"><h3>Evening reflection</h3><label class="field-label">What went well today?<textarea id="wentWell" rows="2"></textarea></label><label class="field-label">What could I do differently tomorrow?<textarea id="tomorrow" rows="2"></textarea></label><label class="field-label">How am I feeling?<select id="mood"><option value="">Choose a mood…</option><option>Peaceful</option><option>Hopeful</option><option>Motivated</option><option>Tired</option><option>Overwhelmed</option><option>Grateful</option></select></label></article>
+      <article class="panel"><h3>Affirmations</h3><p id="affirmation" class="affirmation">I am allowed to grow at a pace that is sustainable for me.</p><button id="nextAffirmation" class="outline-btn">A reminder for me ↗</button></article>
+    </section>
+    <section id="page-insights" class="page">
+      <div class="section-head"><div><p class="eyebrow">NOTICE YOUR PROGRESS</p><h2>Insights</h2><p class="muted">Your charts grow as you record your days.</p></div></div>
+      <div class="two-col"><article class="panel"><h3>Habit completion · 7 days</h3><div id="habitChart" class="bar-chart"></div></article><article class="panel"><h3>Savings progress</h3><div id="savingsChart" class="bar-chart"></div></article></div>
+      <article class="panel"><h3>Progress note</h3><p class="muted">The most useful data is data that helps you make kinder, clearer decisions. A missed day is information, not failure.</p><div id="insightSummary"></div></article>
+    </section>
+    <footer>Made for a life lived with intention. <span>✦</span> Your progress belongs to you.</footer>
+  </main>
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><h2>Life OS settings</h2><button class="icon-btn" id="closeSettings">✕</button></div>
+    <div class="settings-section"><h3>Daily reminders</h3><label class="field-label">Morning reminder<input type="time" id="morningTime" value="08:00"></label><label class="field-label">Evening reminder<input type="time" id="eveningTime" value="21:00"></label><button class="primary" id="enableNotifications">Enable notifications</button><p class="hint" id="notificationHint">For reliable scheduled reminders, keep your device notification settings enabled. Browser scheduling has platform limitations.</p></div>
+    <div class="settings-section"><h3>Cloud sync</h3><p class="hint">Add your Supabase project URL and public anon key to connect your private account. See SETUP.md. Never share your service-role key.</p><label class="field-label">Project URL<input id="supabaseUrl" placeholder="https://your-project.supabase.co"></label><label class="field-label">Publishable / anon key<input id="supabaseKey" placeholder="sb_publishable_… or anon key"></label><div class="button-row"><button class="outline-btn" id="connectCloud">Connect cloud</button><button class="outline-btn" id="signOut">Sign out</button></div><div id="authArea"></div></div>
+    <div class="settings-section"><h3>Your data</h3><div class="button-row"><button class="outline-btn" id="exportData">Export backup</button><label class="outline-btn file-label">Import backup<input type="file" id="importData" accept="application/json"></label></div><p class="hint">Your data is stored on this device until cloud sync is configured. Export backups regularly.</p></div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

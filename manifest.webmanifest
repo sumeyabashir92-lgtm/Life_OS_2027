@@ -1,0 +1,17 @@
+{
+  "name": "Life OS 2027",
+  "short_name": "Life OS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4eee6",
+  "theme_color": "#f4eee6",
+  "description": "Your personal daily life dashboard.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
